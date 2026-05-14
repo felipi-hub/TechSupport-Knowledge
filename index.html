@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSupport Knowledge Hub - Sistema de Gerenciamento de Conhecimento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        },
+                        dark: {
+                            700: '#1e293b',
+                            800: '#0f172a',
+                            900: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-light {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(99, 102, 241, 0.25);
+        }
+
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            from {
+                box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+            }
+
+            to {
+                box-shadow: 0 0 40px rgba(99, 102, 241, 0.6);
+            }
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .rotate-icon {
+            transition: transform 0.3s;
+        }
+
+        .rotate-icon.open {
+            transform: rotate(180deg);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 4px;
+        }
+
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+        }
+
+        .search-highlight {
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 2px;
+            padding: 1px 2px;
+        }
+
+        .progress-ring {
+            transition: stroke-dashoffset 0.5s ease;
+        }
+
+        .tag {
+            transition: all 0.2s;
+        }
+
+        .tag:hover {
+            transform: scale(1.05);
+        }
+
+        .notification {
+            animation: slideNotif 0.5s ease-out, fadeOut 0.5s ease-in 2.5s forwards;
+        }
+
+        @keyframes slideNotif {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        .sidebar-item {
+            transition: all 0.2s;
+        }
+
+        .sidebar-item:hover,
+        .sidebar-item.active {
+            background: rgba(99, 102, 241, 0.2);
+            border-left: 3px solid #6366f1;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #4338ca, #6d28d9);
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .tree-line {
+            border-left: 2px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .checklist-item.done {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .tab-active {
+            border-bottom: 2px solid #6366f1;
+            color: #a5b4fc;
+        }
+
+        .markdown-content h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #a5b4fc;
+        }
+
+        .markdown-content h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #c7d2fe;
+        }
+
+        .markdown-content p {
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
+        }
+
+        .markdown-content ul {
+            list-style: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .markdown-content ol {
+            list-style: decimal;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .markdown-content li {
+            margin-bottom: 0.25rem;
+        }
+
+        .markdown-content code {
+            background: rgba(99, 102, 241, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.875rem;
+        }
+
+        .markdown-content blockquote {
+            border-left: 3px solid #6366f1;
+            padding-left: 1rem;
+            opacity: 0.8;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body class="gradient-bg min-h-screen text-white font-inter">
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="fixed top-4 right-4 z-[100] flex flex-col gap-2"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed left-0 top-0 h-full w-72 bg-dark-900/95 border-r border-white/10 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex items-center gap-3 mb-8">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-purple-600 flex items-center justify-center pulse-glow">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg gradient-text">TechSupport</h1>
+                    <p class="text-xs text-gray-400">Knowledge Hub</p>
+                </div>
+            </div>
+
+            <!-- User Profile -->
+            <div class="glass rounded-xl p-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center font-bold text-sm"
+                        id="userAvatar">TS</div>
+                    <div>
+                        <p class="font-semibold text-sm" id="userName">Técnico Suporte</p>
+                        <p class="text-xs text-green-400 flex items-center gap-1">
+                            <span class="w-2 h-2 bg-green-400 rounded-full inline-block"></span>
+                            N1 - Online
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="space-y-1">
+                <button onclick="navigateTo('dashboard')"
+                    class="sidebar-item active w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm text-left"
+                    data-page="dashboard">
+                    <svg class="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                    </svg>
+                    Dashboard
+                </button>
+                <button onclick="navigateTo('articles')"
+                    class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm text-left"
+                    data-page="articles">
+                    <svg class="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    Base de Conhecimento
+                    <span class="ml-auto bg-primary-600 text-xs px-2 py-0.5 rounded-full" id="articleCount">0</span>
+                </button>
+                <button onclick="navigateTo('itsm')"
+                    class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm text-left"
+                    data-page="itsm">
+                    <svg class="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                    </svg>
+                    Guia ITSM
+                </button>
+                <button onclick="navigateTo('printers')"
+                    class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm text-left"
+                    data-page="printers">
+                    <svg class="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    Impressoras
+                </button>
+                <button onclick="navigateTo('hardware')"
+                    class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm text-left"
+                    data-page="hardware">
+                    <svg class="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                    </svg>
+                    Hardware
+                </button>
+                <button onclick="navigateTo('software')"
+                    class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm text-left"
+                    data-page="software">
+                    <svg class="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                    Software
+                </button>
+                <button onclick="navigateTo('checklists')"
+                    class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm text-left"
+                    data-page="checklists">
+                    <svg class="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Checklists
+                </button>
+                <button onclick="navigateTo('troubleshoot')"
+                    class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm text-left"
+                    data-page="troubleshoot">
+                    <svg class="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    Troubleshooting
+                </button>
+            </nav>
+
+            <!-- Quick Stats -->
+            <div class="mt-8 space-y-3">
+                <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Progresso</h3>
+                <div class="glass rounded-lg p-3">
+                    <div class="flex justify-between text-xs mb-1">
+                        <span>Artigos Lidos</span>
+                        <span id="readProgress">0%</span>
+                    </div>
+                    <div class="w-full bg-dark-700 rounded-full h-2">
+                        <div id="readProgressBar"
+                            class="bg-gradient-to-r from-primary-500 to-purple-500 h-2 rounded-full transition-all duration-500"
+                            style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden fixed top-0 left-0 right-0 z-40 glass border-b border-white/10 px-4 py-3">
+        <div class="flex items-center justify-between">
+            <button onclick="toggleSidebar()" class="p-2 rounded-lg hover:bg-white/10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+            <h1 class="font-bold gradient-text">TechSupport Hub</h1>
+            <button onclick="openSearch()" class="p-2 rounded-lg hover:bg-white/10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- Main Content -->
+    <main class="lg:ml-72 min-h-screen pt-16 lg:pt-0">
+        <!-- Top Bar -->
+        <div class="sticky top-0 z-30 glass border-b border-white/10 px-6 py-4 hidden lg:block">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4 flex-1">
+                    <div class="relative flex-1 max-w-xl">
+                        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" id="globalSearch"
+                            placeholder="Buscar artigos, procedimentos, soluções... (Ctrl+K)"
+                            class="w-full pl-10 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition"
+                            oninput="handleSearch(this.value)">
+                        <kbd
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500 bg-white/10 px-2 py-1 rounded">Ctrl+K</kbd>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="openModal('addArticle')"
+                        class="btn-primary px-4 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        Novo Artigo
+                    </button>
+                    <button onclick="exportData()"
+                        class="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition"
+                        title="Exportar dados">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </button>
+                    <button onclick="importData()"
+                        class="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition"
+                        title="Importar dados">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Results Dropdown -->
+        <div id="searchResults"
+            class="hidden fixed top-20 left-1/2 transform -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:ml-72 w-11/12 lg:w-[600px] lg:top-16 lg:left-[calc(50%-9rem)] glass rounded-2xl border border-white/10 shadow-2xl z-50 max-h-96 overflow-y-auto">
+        </div>
+
+        <!-- Page Content Container -->
+        <div id="pageContent" class="p-4 lg:p-8">
+            <!-- Content will be dynamically loaded -->
+        </div>
+    </main>
+
+    <!-- Modal Container -->
+    <div id="modalOverlay" class="fixed inset-0 z-[90] hidden modal-overlay flex items-center justify-center p-4">
+        <div id="modalContent"
+            class="glass rounded-2xl border border-white/10 w-full max-w-2xl max-h-[90vh] overflow-y-auto slide-in">
+        </div>
+    </div>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="importFile" accept=".json" class="hidden" onchange="handleImport(event)">
+
+    <script>
+        // ====================== DATA STORE ======================
+        const DEFAULT_ARTICLES = [
+            {
+                id: 1,
+                title: "Como abrir um chamado no ITSM",
+                category: "itsm",
+                tags: ["ITSM", "N1", "chamado", "ticket"],
+                content: `# Como Abrir um Chamado no ITSM\n\n## Passo a Passo\n\n1. Acesse o portal ITSM através do link corporativo\n2. Faça login com suas credenciais de rede\n3. Clique em **"Novo Incidente"** ou **"Nova Requisição"**\n4. Preencha os campos obrigatórios:\n   - **Solicitante**: Nome do usuário\n   - **Categoria**: Selecione a categoria adequada\n   - **Subcategoria**: Detalhe o tipo de problema\n   - **Urgência**: Defina conforme impacto\n   - **Descrição**: Detalhe o problema encontrado\n5. Anexe prints ou evidências se necessário\n6. Clique em **"Salvar"** para registrar\n\n## Classificação de Prioridade\n\n- **P1 - Crítica**: Sistema parado, impacto em toda empresa\n- **P2 - Alta**: Degradação significativa de serviço\n- **P3 - Média**: Impacto limitado, possui contorno\n- **P4 - Baixa**: Requisição ou melhoria\n\n> **Dica**: Sempre registre o chamado ANTES de iniciar o atendimento!`,
+                difficulty: "básico",
+                readTime: 5,
+                isRead: false,
+                isFavorite: false,
+                createdAt: "2024-01-15",
+                updatedAt: "2024-01-15",
+                views: 0
+            },
+            {
+                id: 2,
+                title: "Classificação e Encaminhamento de Chamados N1",
+                category: "itsm",
+                tags: ["ITSM", "N1", "classificação", "SLA"],
+                content: `# Classificação e Encaminhamento de Chamados N1\n\n## Responsabilidades do N1\n\nO técnico de suporte N1 é o primeiro ponto de contato com o usuário. Suas responsabilidades incluem:\n\n- Registrar todos os chamados corretamente\n- Realizar triagem e classificação\n- Tentar resolução em primeiro nível\n- Encaminhar para N2/N3 quando necessário\n\n## Quando Escalar para N2\n\n1. Problema não resolvido em **30 minutos**\n2. Necessidade de acesso administrativo ao servidor\n3. Problemas de rede/infraestrutura complexos\n4. Falhas de sistema que requerem análise profunda\n\n## SLA por Prioridade\n\n| Prioridade | Tempo Resposta | Tempo Resolução |\n|-----------|---------------|----------------|\n| P1 | 15 min | 2 horas |\n| P2 | 30 min | 4 horas |\n| P3 | 2 horas | 24 horas |\n| P4 | 4 horas | 72 horas |\n\n## Templates de Resposta\n\n**Primeiro contato:**\n\n\`Prezado(a) [Nome], seu chamado #[número] foi registrado. Estamos analisando sua solicitação e retornaremos em breve.\`\n\n**Encerramento:**\n\n\`Prezado(a) [Nome], o chamado #[número] foi solucionado. Por favor, confirme se o problema foi resolvido.\``,
+                difficulty: "básico",
+                readTime: 8,
+                isRead: false,
+                isFavorite: false,
+                createdAt: "2024-01-16",
+                updatedAt: "2024-01-16",
+                views: 0
+            },
+            {
+                id: 3,
+                title: "Troca de Toner - Impressoras Multifuncionais",
+                category: "printers",
+                tags: ["impressora", "toner", "multifuncional", "manutenção"],
+                content: `# Troca de Toner - Impressoras Multifuncionais\n\n## Antes de Começar\n\n- Verifique o modelo da impressora\n- Confirme o toner compatível (consulte a tabela de compatibilidade)\n- Use luvas para evitar contato com o pó do toner\n\n## Procedimento Geral\n\n### 1. Preparação\n- Abra o chamado no ITSM antes de ir ao local\n- Leve o toner novo e um saco plástico para o usado\n- Verifique se é realmente necessária a troca (não apenas agitar)\n\n### 2. Troca do Toner\n1. Abra a tampa frontal da impressora\n2. Puxe o cartucho de toner para fora com cuidado\n3. Coloque o toner usado no saco plástico\n4. Retire o toner novo da embalagem\n5. **Agite suavemente** o toner novo (5-6 vezes)\n6. Remova a fita de proteção/selo\n7. Insira o novo toner até ouvir o clique\n8. Feche a tampa frontal\n\n### 3. Validação\n- Imprima uma página de teste\n- Verifique a qualidade da impressão\n- Atualize o chamado com a conclusão\n\n## Modelos Comuns e Toners\n\n- **HP LaserJet Pro M404**: CF258A/CF258X\n- **HP LaserJet M428**: CF258A/CF258X\n- **Brother DCP-L2540**: TN2370/TN2340\n- **Samsung M2070**: MLT-D111S\n- **Lexmark MX421**: 56F2000\n\n> ⚠️ **IMPORTANTE**: Nunca force o cartucho! Se não encaixar, verifique a compatibilidade.`,
+                difficulty: "básico",
+                readTime: 6,
+                isRead: false,
+                isFavorite: false,
+                createdAt: "2024-01-17",
+                updatedAt: "2024-01-17",
+                views: 0
+            },
+            {
+                id: 4,
+                title: "Configuração de Impressoras Térmicas",
+                category: "printers",
+                tags: ["impressora térmica", "Zebra", "configuração", "etiqueta"],
+                content: `# Configuração de Impressoras Térmicas\n\n## Modelos Comuns\n\n- Zebra ZD220/ZD420/ZD620\n- Elgin L42 Pro\n- Argox OS-2140\n- Bematech LB-1000\n\n## Instalação Inicial\n\n### 1. Conexão Física\n1. Conecte o cabo USB ou Ethernet\n2. Conecte o cabo de energia\n3. Ligue a impressora\n4. Aguarde a inicialização (LED verde fixo)\n\n### 2. Instalação do Driver\n1. Acesse o site do fabricante\n2. Baixe o driver para o modelo e SO correto\n3. Execute o instalador como administrador\n4. Selecione a porta (USB/Rede)\n5. Conclua a instalação\n\n## Calibração de Etiquetas\n\n### Zebra\n1. Desligue a impressora\n2. Mantenha o botão **FEED** pressionado\n3. Ligue a impressora mantendo o botão\n4. Solte quando o LED piscar 2 vezes\n5. A impressora irá alimentar várias etiquetas\n6. Ao parar, pressione **FEED** uma vez\n\n### Configuração via ZPL\n\n\`\`\`\n^XA\n^MMT\n^PW400\n^LL200\n^LS0\n^FO20,20^A0N,30,30^FDTESTE^FS\n^XZ\n\`\`\`\n\n## Problemas Comuns\n\n- **Etiqueta em branco**: Verificar tipo de mídia (térmica direta vs transferência)\n- **Pula etiquetas**: Recalibrar sensores\n- **Impressão fraca**: Ajustar temperatura de impressão (darkness)\n- **Desalinhamento**: Ajustar guias de mídia e sensor\n\n## Ajuste de Temperatura\n\n| Material | Temperatura Recomendada |\n|----------|------------------------|\n| Papel térmico | 10-15 |\n| BOPP | 18-22 |\n| Poliéster | 20-25 |`,
+                difficulty: "intermediário",
+                readTime: 10,
+                isRead: false,
+                isFavorite: false,
+                createdAt: "2024-01-18",
+                updatedAt: "2024-01-18",
+                views: 0
+            },
+            {
+                id: 5,
+                title: "Diagnóstico de Problemas de Hardware",
+                category: "hardware",
+                tags: ["hardware", "diagnóstico", "desktop", "notebook"],
+                content: `# Diagnóstico de Problemas de Hardware\n\n## Metodologia de Diagnóstico\n\nSempre siga a ordem:\n1. **Coletar informações** do usuário\n2. **Reproduzir** o problema\n3. **Isolar** a causa\n4. **Resolver** ou escalar\n5. **Documentar** no ITSM\n\n## Problemas Comuns\n\n### Computador Não Liga\n1. Verificar se está conectado à energia\n2. Testar a tomada com outro equipamento\n3. Verificar se o LED da fonte está aceso\n4. Testar com outra fonte de alimentação\n5. Verificar cabos internos (principalmente 24 pinos e CPU)\n6. Remover e reconectar memórias RAM\n7. Fazer reset da BIOS (jumper CMOS)\n\n### Tela Azul (BSOD)\n- Anotar o código de erro\n- Verificar memória RAM com \`mdsched.exe\`\n- Verificar disco com \`chkdsk /f /r\`\n- Atualizar/reverter drivers recentes\n- Verificar temperatura do processador\n\n### Lentidão\n1. Verificar uso de CPU/RAM no Gerenciador de Tarefas\n2. Verificar espaço em disco (mínimo 15% livre)\n3. Verificar saúde do HD/SSD com CrystalDiskInfo\n4. Executar \`sfc /scannow\`\n5. Verificar programas no startup\n\n### Sem Rede\n1. Verificar cabo de rede (trocar se necessário)\n2. \`ipconfig /release\` e \`ipconfig /renew\`\n3. \`ping 127.0.0.1\` (teste de loopback)\n4. \`ping\` no gateway padrão\n5. Verificar driver da placa de rede\n6. Desabilitar e habilitar o adaptador\n\n## Ferramentas Essenciais\n\n- **CrystalDiskInfo**: Saúde do disco\n- **HWMonitor**: Temperaturas\n- **MemTest86**: Teste de memória\n- **CPU-Z**: Informações de hardware\n- **Multímetro**: Teste de fonte/tomada`,
+                difficulty: "intermediário",
+                readTime: 12,
+                isRead: false,
+                isFavorite: false,
+                createdAt: "2024-01-19",
+                updatedAt: "2024-01-19",
+                views: 0
+            },
+            {
+                id: 6,
+                title: "Suporte a Software - Problemas Frequentes",
+                category: "software",
+                tags: ["software", "Windows", "Office", "instalação"],
+                content: `# Suporte a Software - Problemas Frequentes\n\n## Microsoft Office\n\n### Office Não Abre\n1. Fechar todos os processos do Office no Gerenciador de Tarefas\n2. Executar reparo rápido: Painel de Controle > Programas > Office > Modificar > Reparo Rápido\n3. Se persistir, fazer Reparo Online\n4. Verificar ativação da licença\n\n### Outlook Não Sincroniza\n1. Verificar conexão com internet\n2. Verificar credenciais (senha pode ter expirado)\n3. Limpar cache do Outlook: fechar Outlook, deletar arquivo OST\n4. Recriar perfil do Outlook\n5. Caminho OST: \`%localappdata%\\Microsoft\\Outlook\`\n\n## Windows\n\n### Atualização do Windows Travada\n1. Executar \`services.msc\`\n2. Parar o serviço **Windows Update**\n3. Navegar até \`C:\\Windows\\SoftwareDistribution\`\n4. Deletar conteúdo da pasta\n5. Reiniciar o serviço Windows Update\n6. Tentar atualizar novamente\n\n### Perfil de Usuário Corrompido\n1. Criar novo usuário local temporário\n2. Migrar dados do perfil antigo\n3. Caminho: \`C:\\Users\\[usuario]\`\n4. Copiar: Desktop, Documents, Downloads, Favorites\n5. Reconfigurar Outlook e aplicações\n\n## VPN\n\n### VPN Não Conecta\n1. Verificar credenciais\n2. Verificar conexão de internet\n3. Desabilitar firewall temporariamente para teste\n4. Limpar cache DNS: \`ipconfig /flushdns\`\n5. Reinstalar cliente VPN\n6. Verificar se a porta não está bloqueada\n\n## Antivírus\n\n### Exclusão de Falso Positivo\n1. Verificar se realmente é falso positivo com a equipe de Segurança\n2. Adicionar exceção no antivírus\n3. Documentar a exceção no chamado\n\n> ⚠️ **Nunca desabilite o antivírus sem autorização!**`,
+                difficulty: "básico",
+                readTime: 10,
+                isRead: false,
+                isFavorite: false,
+                createdAt: "2024-01-20",
+                updatedAt: "2024-01-20",
+                views: 0
+            },
+            {
+                id: 7,
+                title: "Atendimento ao Usuário - Boas Práticas",
+                category: "itsm",
+                tags: ["atendimento", "comunicação", "boas práticas", "usuário"],
+                content: `# Atendimento ao Usuário - Boas Práticas\n\n## Princípios do Atendimento N1\n\n### 1. Empatia\n- Ouça o usuário com atenção\n- Demonstre compreensão do problema\n- Evite jargões técnicos\n\n### 2. Comunicação Clara\n- Explique o que está fazendo\n- Dê expectativas de prazo\n- Confirme a resolução\n\n### 3. Registro\n- **SEMPRE** registre o atendimento\n- Documente passos realizados\n- Inclua solução aplicada\n\n## Script de Atendimento\n\n### Abertura\n\`"Bom dia/Boa tarde, [Nome]. Meu nome é [Seu Nome], do suporte técnico. Como posso ajudar?"\`\n\n### Coleta de Informações\n- Qual o problema exatamente?\n- Quando começou?\n- Houve alguma alteração recente?\n- Outros usuários com o mesmo problema?\n- Já tentou alguma solução?\n\n### Durante o Atendimento\n- Informe cada ação que irá realizar\n- Peça permissão para acessar remotamente\n- Não critique o usuário\n\n### Encerramento\n\`"O problema foi resolvido? Precisa de mais alguma ajuda? Seu número de chamado é #[número] para referência."\`\n\n## O que NUNCA Fazer\n\n- ❌ Ignorar um chamado\n- ❌ Fechar chamado sem confirmação do usuário\n- ❌ Usar linguagem informal demais\n- ❌ Prometer prazo que não pode cumprir\n- ❌ Realizar alterações sem registrar\n- ❌ Compartilhar senha de outros usuários`,
+                difficulty: "básico",
+                readTime: 7,
+                isRead: false,
+                isFavorite: false,
+                createdAt: "2024-01-21",
+                updatedAt: "2024-01-21",
+                views: 0
+            },
+            {
+                id: 8,
+                title: "Reset de Senha e Desbloqueio de Conta AD",
+                category: "software",
+                tags: ["Active Directory", "senha", "desbloqueio", "AD"],
+                content: `# Reset de Senha e Desbloqueio de Conta AD\n\n## Desbloqueio de Conta\n\n### Via Active Directory Users and Computers (ADUC)\n1. Abrir \`dsa.msc\` (requer permissão)\n2. Localizar o usuário (Ctrl+F)\n3. Clicar com botão direito > **Properties**\n4. Aba **Account** > Desmarcar **"Account is locked out"**\n5. Clicar em OK\n\n### Via PowerShell\n\`\`\`powershell\nUnlock-ADAccount -Identity "nome.usuario"\n\`\`\`\n\n## Reset de Senha\n\n### Procedimento\n1. **Validar identidade** do usuário (perguntas de segurança, crachá, etc.)\n2. Abrir ADUC ou ferramenta de gestão\n3. Localizar o usuário\n4. Botão direito > **Reset Password**\n5. Definir senha temporária seguindo a política\n6. Marcar **"User must change password at next logon"**\n7. Informar a senha temporária ao usuário\n\n### Política de Senha Padrão\n- Mínimo 8 caracteres\n- Letras maiúsculas e minúsculas\n- Números\n- Caracteres especiais\n- Não repetir as últimas 5 senhas\n\n## Dicas\n\n> Sempre registre o reset de senha no chamado para auditoria.\n\n> Se a conta bloqueia frequentemente, verificar:\n> - Sessões antigas ativas\n> - Dispositivos com senha antiga salva\n> - Mapeamentos de rede com credencial antiga\n> - Aplicativos com senha salva`,
+                difficulty: "básico",
+                readTime: 6,
+                isRead: false,
+                isFavorite: false,
+                createdAt: "2024-01-22",
+                updatedAt: "2024-01-22",
+                views: 0
+            },
+            {
+                id: 9,
+                title: "Montagem e Configuração de Estação de Trabalho",
+                category: "hardware",
+                tags: ["desktop", "montagem", "configuração", "setup"],
+                content: `# Montagem e Configuração de Estação de Trabalho\n\n## Checklist de Montagem\n\n### Componentes Necessários\n- [ ] Desktop/Notebook\n- [ ] Monitor (+ cabo de vídeo)\n- [ ] Teclado e Mouse\n- [ ] Cabo de rede\n- [ ] Cabo de energia\n- [ ] Headset (se aplicável)\n- [ ] Token/Leitor de cartão (se aplicável)\n\n### Montagem Física\n1. Posicionar desktop sob a mesa ou local designado\n2. Conectar monitor (HDMI/DP/VGA)\n3. Conectar teclado e mouse (USB)\n4. Conectar cabo de rede na tomada da mesa\n5. Conectar cabos de energia\n6. Organizar cabos com abraçadeiras\n7. Ligar equipamento\n\n## Configuração de Software\n\n### 1. Ingresso no Domínio\n1. Configurar nome do computador conforme padrão (ex: WKS-ANDAR-POSIÇÃO)\n2. Ingressar no domínio corporativo\n3. Reiniciar\n\n### 2. Configurações Básicas\n- Configurar IP (DHCP ou fixo conforme política)\n- Mapear unidades de rede\n- Instalar impressoras\n- Configurar proxy\n\n### 3. Softwares Padrão\n- Microsoft Office\n- Navegador padrão\n- Antivírus corporativo\n- VPN Client\n- Leitor de PDF\n- Aplicações específicas do setor\n\n### 4. Validação\n- Testar login do usuário\n- Verificar acesso à rede e internet\n- Testar impressão\n- Verificar acesso aos sistemas\n- Testar e-mail\n\n> 📋 Documentar patrimônio (número de série, tag, localização)`,
+                difficulty: "intermediário",
+                readTime: 8,
+                isRead: false,
+                isFavorite: false,
+                createdAt: "2024-01-23",
+                updatedAt: "2024-01-23",
+                views: 0
+            },
+            {
+                id: 10,
+                title: "Troubleshooting - Árvore de Decisão",
+                category: "troubleshoot",
+                tags: ["troubleshooting", "diagnóstico", "decisão", "fluxo"],
+                content: `# Troubleshooting - Árvore de Decisão\n\n## Fluxo Geral de Atendimento\n\n### O equipamento liga?\n- **NÃO** → Verificar energia → Testar tomada → Testar cabo → Verificar fonte → **Escalar para N2 se necessário**\n- **SIM** → Continuar\n\n### Aparece imagem na tela?\n- **NÃO** → Verificar cabo de vídeo → Testar outro monitor → Verificar saída de vídeo → Testar memórias\n- **SIM** → Continuar\n\n### O Windows inicia normalmente?\n- **NÃO** → Tentar Modo Seguro → Reparo de Inicialização → Restauração do Sistema → **Reimagem se necessário**\n- **SIM** → Continuar\n\n### O usuário consegue fazer login?\n- **NÃO** → Verificar se conta está bloqueada → Reset de senha → Verificar perfil → Verificar domínio\n- **SIM** → Continuar\n\n### Qual o problema?\n- **Lentidão** → Verificar recursos → Limpar disco → Verificar startup → Verificar malware\n- **Sem rede** → Verificar cabo → Verificar IP → Ping gateway → Verificar DNS\n- **Software** → Verificar instalação → Reparar → Reinstalar → Verificar permissões\n- **Impressão** → Verificar fila → Reiniciar spooler → Verificar driver → Verificar rede\n\n## Comandos Úteis para Diagnóstico\n\n\`\`\`\nipconfig /all          - Ver configuração de rede\nping 8.8.8.8           - Testar conectividade\nnslookup google.com    - Testar DNS\ntracert google.com     - Rastrear rota\nsfc /scannow           - Verificar arquivos do sistema\nchkdsk C: /f /r        - Verificar disco\nmsconfig               - Configuração de inicialização\nmsinfo32               - Informações do sistema\ndxdiag                 - Diagnóstico DirectX\n\`\`\``,
+                difficulty: "intermediário",
+                readTime: 8,
+                isRead: false,
+                isFavorite: false,
+                createdAt: "2024-01-24",
+                updatedAt: "2024-01-24",
+                views: 0
+            }
+        ];
+
+        const DEFAULT_CHECKLISTS = [
+            {
+                id: 1,
+                title: "Checklist Diário - Início de Turno",
+                items: [
+                    { text: "Verificar fila de chamados pendentes no ITSM", done: false },
+                    { text: "Conferir e-mails de alerta e escalações", done: false },
+                    { text: "Verificar status dos equipamentos críticos", done: false },
+                    { text: "Atualizar dashboard de chamados", done: false },
+                    { text: "Revisar chamados em andamento", done: false },
+                    { text: "Verificar estoque de toners e periféricos", done: false }
+                ]
+            },
+            {
+                id: 2,
+                title: "Checklist - Atendimento Presencial",
+                items: [
+                    { text: "Abrir/localizar chamado no ITSM", done: false },
+                    { text: "Identificar-se ao usuário", done: false },
+                    { text: "Coletar informações do problema", done: false },
+                    { text: "Diagnosticar e resolver", done: false },
+                    { text: "Testar solução com o usuário", done: false },
+                    { text: "Obter confirmação do usuário", done: false },
+                    { text: "Atualizar e encerrar chamado no ITSM", done: false },
+                    { text: "Documentar solução aplicada", done: false }
+                ]
+            },
+            {
+                id: 3,
+                title: "Checklist - Nova Estação de Trabalho",
+                items: [
+                    { text: "Registrar patrimônio", done: false },
+                    { text: "Montar hardware (monitor, teclado, mouse, cabos)", done: false },
+                    { text: "Ligar e verificar POST", done: false },
+                    { text: "Configurar nome da máquina conforme padrão", done: false },
+                    { text: "Ingressar no domínio", done: false },
+                    { text: "Instalar drivers necessários", done: false },
+                    { text: "Instalar pacote Office", done: false },
+                    { text: "Instalar antivírus corporativo", done: false },
+                    { text: "Configurar impressoras", done: false },
+                    { text: "Mapear unidades de rede", done: false },
+                    { text: "Instalar aplicações específicas do setor", done: false },
+                    { text: "Testar login do usuário final", done: false },
+                    { text: "Validar acesso a sistemas", done: false },
+                    { text: "Documentar e fechar chamado", done: false }
+                ]
+            }
+        ];
+
+        // State
+        let state = {
+            articles: [],
+            checklists: [],
+            currentPage: 'dashboard',
+            searchQuery: '',
+            filterCategory: 'all',
+            filterDifficulty: 'all',
+            readArticles: new Set(),
+            favoriteArticles: new Set()
+        };
+
+        // Initialize
+        function init() {
+            loadData();
+            navigateTo('dashboard');
+            updateArticleCount();
+            updateReadProgress();
+            setupKeyboardShortcuts();
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('techsupport_kb');
+            if (saved) {
+                const data = JSON.parse(saved);
+                state.articles = data.articles || DEFAULT_ARTICLES;
+                state.checklists = data.checklists || DEFAULT_CHECKLISTS;
+                state.readArticles = new Set(data.readArticles || []);
+                state.favoriteArticles = new Set(data.favoriteArticles || []);
+                // Sync read/favorite state
+                state.articles.forEach(a => {
+                    a.isRead = state.readArticles.has(a.id);
+                    a.isFavorite = state.favoriteArticles.has(a.id);
+                });
+            } else {
+                state.articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+                state.checklists = JSON.parse(JSON.stringify(DEFAULT_CHECKLISTS));
+            }
+        }
+
+        function saveData() {
+            const data = {
+                articles: state.articles,
+                checklists: state.checklists,
+                readArticles: Array.from(state.readArticles),
+                favoriteArticles: Array.from(state.favoriteArticles)
+            };
+            localStorage.setItem('techsupport_kb', JSON.stringify(data));
+            updateArticleCount();
+            updateReadProgress();
+        }
+
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                    e.preventDefault();
+                    const searchInput = document.getElementById('globalSearch');
+                    if (searchInput) searchInput.focus();
+                    else openSearch();
+                }
+                if (e.key === 'Escape') {
+                    closeModal();
+                    document.getElementById('searchResults').classList.add('hidden');
+                }
+            });
+        }
+
+        // ====================== NAVIGATION ======================
+        function navigateTo(page) {
+            state.currentPage = page;
+            // Update sidebar
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.page === page) item.classList.add('active');
+            });
+            // Close mobile sidebar
+            const sidebar = document.getElementById('sidebar');
+            if (window.innerWidth < 1024) {
+                sidebar.classList.add('-translate-x-full');
+                document.getElementById('sidebarOverlay').classList.add('hidden');
+            }
+            renderPage(page);
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        // ====================== RENDER PAGES ======================
+        function renderPage(page) {
+            const container = document.getElementById('pageContent');
+            switch (page) {
+                case 'dashboard': container.innerHTML = renderDashboard(); break;
+                case 'articles': container.innerHTML = renderArticles(); break;
+                case 'itsm': container.innerHTML = renderCategoryPage('itsm', 'Guia ITSM', 'Ferramentas e procedimentos para uso do sistema ITSM no suporte N1'); break;
+                case 'printers': container.innerHTML = renderCategoryPage('printers', 'Impressoras', 'Procedimentos para impressoras multifuncionais e térmicas'); break;
+                case 'hardware': container.innerHTML = renderCategoryPage('hardware', 'Hardware', 'Diagnóstico e resolução de problemas de hardware'); break;
+                case 'software': container.innerHTML = renderCategoryPage('software', 'Software', 'Suporte a software e sistemas operacionais'); break;
+                case 'checklists': container.innerHTML = renderChecklists(); break;
+                case 'troubleshoot': container.innerHTML = renderTroubleshoot(); break;
+            }
+        }
+
+        function renderDashboard() {
+            const totalArticles = state.articles.length;
+            const readCount = state.readArticles.size;
+            const favCount = state.favoriteArticles.size;
+            const categories = { itsm: 0, printers: 0, hardware: 0, software: 0, troubleshoot: 0 };
+            state.articles.forEach(a => { if (categories[a.category] !== undefined) categories[a.category]++; });
+
+            const recentArticles = [...state.articles].sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)).slice(0, 5);
+            const favoriteArticles = state.articles.filter(a => state.favoriteArticles.has(a.id)).slice(0, 5);
+
+            return `
+        <div class="slide-in">
+            <!-- Welcome -->
+            <div class="mb-8">
+                <h1 class="text-3xl lg:text-4xl font-bold mb-2">Bem-vindo ao <span class="gradient-text">Knowledge Hub</span></h1>
+                <p class="text-gray-400 text-lg">Sistema de Gerenciamento de Conhecimento - Técnico de Suporte N1</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <div class="stat-card glass rounded-2xl p-5 card-hover cursor-pointer" onclick="navigateTo('articles')">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-12 h-12 rounded-xl bg-primary-500/20 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        </div>
+                    </div>
+                    <p class="text-3xl font-bold">${totalArticles}</p>
+                    <p class="text-sm text-gray-400">Total de Artigos</p>
+                </div>
+                <div class="stat-card glass rounded-2xl p-5 card-hover">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                    </div>
+                    <p class="text-3xl font-bold">${readCount}</p>
+                    <p class="text-sm text-gray-400">Artigos Lidos</p>
+                </div>
+                <div class="stat-card glass rounded-2xl p-5 card-hover">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-12 h-12 rounded-xl bg-yellow-500/20 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                        </div>
+                    </div>
+                    <p class="text-3xl font-bold">${favCount}</p>
+                    <p class="text-sm text-gray-400">Favoritos</p>
+                </div>
+                <div class="stat-card glass rounded-2xl p-5 card-hover">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                    </div>
+                    <p class="text-3xl font-bold">${totalArticles > 0 ? Math.round((readCount / totalArticles) * 100) : 0}%</p>
+                    <p class="text-sm text-gray-400">Progresso</p>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="mb-8">
+                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                    Categorias
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    ${renderCategoryCard('itsm', 'ITSM & Chamados', categories.itsm, '📋', 'from-blue-500/20 to-cyan-500/20')}
+                    ${renderCategoryCard('printers', 'Impressoras', categories.printers, '🖨️', 'from-green-500/20 to-emerald-500/20')}
+                    ${renderCategoryCard('hardware', 'Hardware', categories.hardware, '🔧', 'from-orange-500/20 to-amber-500/20')}
+                    ${renderCategoryCard('software', 'Software', categories.software, '💻', 'from-purple-500/20 to-pink-500/20')}
+                    ${renderCategoryCard('troubleshoot', 'Troubleshooting', categories.troubleshoot, '⚡', 'from-red-500/20 to-rose-500/20')}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Recent Articles -->
+                <div>
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Artigos Recentes
+                    </h2>
+                    <div class="space-y-3">
+                        ${recentArticles.map(a => `
+                        <div class="glass rounded-xl p-4 card-hover cursor-pointer flex items-center gap-4" onclick="viewArticle(${a.id})">
+                            <div class="w-10 h-10 rounded-lg ${getCategoryColor(a.category)} flex items-center justify-center text-lg flex-shrink-0">
+                                ${getCategoryEmoji(a.category)}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="font-semibold text-sm truncate">${a.title}</h3>
+                                <div class="flex items-center gap-2 mt-1">
+                                    <span class="text-xs text-gray-400">${a.readTime} min</span>
+                                    <span class="text-xs ${getDifficultyColor(a.difficulty)}">${a.difficulty}</span>
+                                    ${a.isRead ? '<span class="text-xs text-green-400">✓ Lido</span>' : ''}
+                                </div>
+                            </div>
+                            <svg class="w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Favorites & Quick Actions -->
+                <div>
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                        Favoritos
+                    </h2>
+                    ${favoriteArticles.length > 0 ? `
+                    <div class="space-y-3">
+                        ${favoriteArticles.map(a => `
+                        <div class="glass rounded-xl p-4 card-hover cursor-pointer flex items-center gap-4" onclick="viewArticle(${a.id})">
+                            <div class="w-10 h-10 rounded-lg ${getCategoryColor(a.category)} flex items-center justify-center text-lg flex-shrink-0">
+                                ${getCategoryEmoji(a.category)}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="font-semibold text-sm truncate">${a.title}</h3>
+                                <span class="text-xs text-gray-400">${a.readTime} min</span>
+                            </div>
+                            <svg class="w-5 h-5 text-yellow-400 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                        </div>
+                        `).join('')}
+                    </div>
+                    ` : `
+                    <div class="glass rounded-xl p-8 text-center">
+                        <div class="text-4xl mb-3">⭐</div>
+                        <p class="text-gray-400">Nenhum artigo favorito ainda</p>
+                        <p class="text-sm text-gray-500 mt-1">Clique no ⭐ em um artigo para salvá-lo como favorito</p>
+                    </div>
+                    `}
+
+                    <!-- Quick Actions -->
+                    <h2 class="text-xl font-bold mb-4 mt-8 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        Ações Rápidas
+                    </h2>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="openModal('addArticle')" class="glass rounded-xl p-4 text-center hover:bg-white/10 transition card-hover">
+                            <div class="text-2xl mb-2">📝</div>
+                            <p class="text-sm font-medium">Novo Artigo</p>
+                        </button>
+                        <button onclick="navigateTo('checklists')" class="glass rounded-xl p-4 text-center hover:bg-white/10 transition card-hover">
+                            <div class="text-2xl mb-2">✅</div>
+                            <p class="text-sm font-medium">Checklists</p>
+                        </button>
+                        <button onclick="navigateTo('troubleshoot')" class="glass rounded-xl p-4 text-center hover:bg-white/10 transition card-hover">
+                            <div class="text-2xl mb-2">🔍</div>
+                            <p class="text-sm font-medium">Troubleshoot</p>
+                        </button>
+                        <button onclick="openModal('quickRef')" class="glass rounded-xl p-4 text-center hover:bg-white/10 transition card-hover">
+                            <div class="text-2xl mb-2">📌</div>
+                            <p class="text-sm font-medium">Ref. Rápida</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        `;
+        }
+
+        function renderCategoryCard(cat, name, count, emoji, gradient) {
+            return `
+        <div class="glass rounded-2xl p-5 card-hover cursor-pointer bg-gradient-to-br ${gradient}" onclick="navigateTo('${cat}')">
+            <div class="text-3xl mb-3 float">${emoji}</div>
+            <h3 class="font-bold text-sm">${name}</h3>
+            <p class="text-xs text-gray-400 mt-1">${count} artigos</p>
+        </div>
+        `;
+        }
+
+        function renderArticles() {
+            return renderArticleList(state.articles, 'Base de Conhecimento', 'Todos os artigos e procedimentos do suporte N1', true);
+        }
+
+        function renderCategoryPage(category, title, description) {
+            const filtered = state.articles.filter(a => a.category === category);
+            return renderArticleList(filtered, title, description, false);
+        }
+
+        function renderArticleList(articles, title, description, showFilters) {
+            let filtered = [...articles];
+
+            if (state.searchQuery) {
+                const q = state.searchQuery.toLowerCase();
+                filtered = filtered.filter(a =>
+                    a.title.toLowerCase().includes(q) ||
+                    a.content.toLowerCase().includes(q) ||
+                    a.tags.some(t => t.toLowerCase().includes(q))
+                );
+            }
+
+            if (showFilters) {
+                if (state.filterCategory !== 'all') filtered = filtered.filter(a => a.category === state.filterCategory);
+                if (state.filterDifficulty !== 'all') filtered = filtered.filter(a => a.difficulty === state.filterDifficulty);
+            }
+
+            return `
+        <div class="slide-in">
+            <div class="mb-6">
+                <h1 class="text-3xl font-bold mb-2">${title}</h1>
+                <p class="text-gray-400">${description}</p>
+            </div>
+
+            ${showFilters ? `
+            <!-- Filters -->
+            <div class="flex flex-wrap gap-3 mb-6">
+                <select onchange="state.filterCategory=this.value; renderPage(state.currentPage);" class="bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-500">
+                    <option value="all" ${state.filterCategory === 'all' ? 'selected' : ''}>Todas Categorias</option>
+                    <option value="itsm" ${state.filterCategory === 'itsm' ? 'selected' : ''}>ITSM</option>
+                    <option value="printers" ${state.filterCategory === 'printers' ? 'selected' : ''}>Impressoras</option>
+                    <option value="hardware" ${state.filterCategory === 'hardware' ? 'selected' : ''}>Hardware</option>
+                    <option value="software" ${state.filterCategory === 'software' ? 'selected' : ''}>Software</option>
+                    <option value="troubleshoot" ${state.filterCategory === 'troubleshoot' ? 'selected' : ''}>Troubleshooting</option>
+                </select>
+                <select onchange="state.filterDifficulty=this.value; renderPage(state.currentPage);" class="bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-500">
+                    <option value="all" ${state.filterDifficulty === 'all' ? 'selected' : ''}>Todas Dificuldades</option>
+                    <option value="básico" ${state.filterDifficulty === 'básico' ? 'selected' : ''}>Básico</option>
+                    <option value="intermediário" ${state.filterDifficulty === 'intermediário' ? 'selected' : ''}>Intermediário</option>
+                    <option value="avançado" ${state.filterDifficulty === 'avançado' ? 'selected' : ''}>Avançado</option>
+                </select>
+                <div class="ml-auto text-sm text-gray-400 flex items-center">${filtered.length} artigos encontrados</div>
+            </div>
+            ` : ''}
+
+            <!-- Mobile Search -->
+            <div class="lg:hidden mb-4">
+                <div class="relative">
+                    <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="text" placeholder="Buscar artigos..." class="w-full pl-10 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm focus:outline-none focus:border-primary-500" value="${state.searchQuery}" oninput="state.searchQuery=this.value; renderPage(state.currentPage);">
+                </div>
+            </div>
+
+            <!-- Article Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                ${filtered.map(a => `
+                <div class="glass rounded-2xl p-5 card-hover cursor-pointer group relative" onclick="viewArticle(${a.id})">
+                    ${a.isRead ? '<div class="absolute top-3 right-3 w-3 h-3 bg-green-400 rounded-full" title="Lido"></div>' : ''}
+                    <div class="flex items-start gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg ${getCategoryColor(a.category)} flex items-center justify-center text-lg flex-shrink-0">
+                            ${getCategoryEmoji(a.category)}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-bold text-sm group-hover:text-primary-300 transition line-clamp-2">${a.title}</h3>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 mb-3">
+                        ${a.tags.slice(0, 3).map(t => `<span class="tag text-xs bg-white/10 px-2 py-0.5 rounded-full">${t}</span>`).join('')}
+                        ${a.tags.length > 3 ? `<span class="text-xs text-gray-500">+${a.tags.length - 3}</span>` : ''}
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-gray-400">
+                        <div class="flex items-center gap-3">
+                            <span class="flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                ${a.readTime} min
+                            </span>
+                            <span class="${getDifficultyColor(a.difficulty)} font-medium">${a.difficulty}</span>
+                        </div>
+                        <button onclick="event.stopPropagation(); toggleFavorite(${a.id})" class="hover:scale-125 transition">
+                            ${a.isFavorite ? '⭐' : '☆'}
+                        </button>
+                    </div>
+                </div>
+                `).join('')}
+            </div>
+
+            ${filtered.length === 0 ? `
+            <div class="text-center py-16">
+                <div class="text-6xl mb-4">🔍</div>
+                <h3 class="text-xl font-bold mb-2">Nenhum artigo encontrado</h3>
+                <p class="text-gray-400 mb-4">Tente ajustar os filtros ou termos de busca</p>
+                <button onclick="openModal('addArticle')" class="btn-primary px-6 py-3 rounded-xl font-medium">Criar Novo Artigo</button>
+            </div>
+            ` : ''}
+        </div>
+        `;
+        }
+
+        function renderChecklists() {
+            return `
+        <div class="slide-in">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2">Checklists</h1>
+                    <p class="text-gray-400">Listas de verificação para procedimentos padrão</p>
+                </div>
+                <button onclick="openModal('addChecklist')" class="btn-primary px-4 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    Nova Checklist
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                ${state.checklists.map(cl => {
+                const doneCount = cl.items.filter(i => i.done).length;
+                const progress = cl.items.length > 0 ? Math.round((doneCount / cl.items.length) * 100) : 0;
+                return `
+                    <div class="glass rounded-2xl p-6 card-hover">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="font-bold text-lg pr-2">${cl.title}</h3>
+                            <button onclick="deleteChecklist(${cl.id})" class="text-red-400 hover:text-red-300 p-1 flex-shrink-0" title="Excluir">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            </button>
+                        </div>
+
+                        <!-- Progress -->
+                        <div class="mb-4">
+                            <div class="flex justify-between text-xs mb-1">
+                                <span>${doneCount}/${cl.items.length} concluídos</span>
+                                <span class="${progress === 100 ? 'text-green-400' : 'text-gray-400'}">${progress}%</span>
+                            </div>
+                            <div class="w-full bg-dark-700 rounded-full h-2">
+                                <div class="h-2 rounded-full transition-all duration-500 ${progress === 100 ? 'bg-gradient-to-r from-green-400 to-emerald-400' : 'bg-gradient-to-r from-primary-500 to-purple-500'}" style="width: ${progress}%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Items -->
+                        <div class="space-y-2 max-h-64 overflow-y-auto">
+                            ${cl.items.map((item, idx) => `
+                            <label class="flex items-start gap-3 p-2 rounded-lg hover:bg-white/5 cursor-pointer group">
+                                <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem(${cl.id}, ${idx})" class="mt-0.5 rounded border-white/30 bg-white/10 text-primary-500 focus:ring-primary-500 flex-shrink-0">
+                                <span class="text-sm ${item.done ? 'line-through text-gray-500' : ''}">${item.text}</span>
+                            </label>
+                            `).join('')}
+                        </div>
+
+                        <button onclick="resetChecklist(${cl.id})" class="mt-4 w-full py-2 rounded-lg border border-white/10 text-xs hover:bg-white/5 transition">
+                            Resetar Checklist
+                        </button>
+                    </div>
+                    `;
+            }).join('')}
+            </div>
+        </div>
+        `;
+        }
+
+        function renderTroubleshoot() {
+            return `
+        <div class="slide-in">
+            <div class="mb-6">
+                <h1 class="text-3xl font-bold mb-2">Troubleshooting Interativo</h1>
+                <p class="text-gray-400">Árvore de decisão para diagnóstico rápido de problemas</p>
+            </div>
+
+            <!-- Decision Tree -->
+            <div class="glass rounded-2xl p-6 mb-8" id="decisionTree">
+                <div class="text-center mb-6">
+                    <div class="text-4xl mb-3 float">🔍</div>
+                    <h2 class="text-xl font-bold mb-2">Assistente de Diagnóstico</h2>
+                    <p class="text-gray-400 text-sm">Responda as perguntas para encontrar a solução</p>
+                </div>
+
+                <div id="troubleshootFlow" class="max-w-2xl mx-auto">
+                    <!-- Initial Question -->
+                    <div class="text-center">
+                        <h3 class="text-lg font-bold mb-6 text-primary-300">Qual é o tipo de problema?</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button onclick="troubleshootStep('hardware_start')" class="glass rounded-xl p-4 hover:bg-primary-500/20 transition text-left">
+                                <div class="text-2xl mb-2">🖥️</div>
+                                <h4 class="font-bold text-sm">Hardware</h4>
+                                <p class="text-xs text-gray-400">PC não liga, lentidão, tela azul</p>
+                            </button>
+                            <button onclick="troubleshootStep('network_start')" class="glass rounded-xl p-4 hover:bg-primary-500/20 transition text-left">
+                                <div class="text-2xl mb-2">🌐</div>
+                                <h4 class="font-bold text-sm">Rede / Internet</h4>
+                                <p class="text-xs text-gray-400">Sem rede, lentidão, VPN</p>
+                            </button>
+                            <button onclick="troubleshootStep('printer_start')" class="glass rounded-xl p-4 hover:bg-primary-500/20 transition text-left">
+                                <div class="text-2xl mb-2">🖨️</div>
+                                <h4 class="font-bold text-sm">Impressora</h4>
+                                <p class="text-xs text-gray-400">Não imprime, qualidade ruim</p>
+                            </button>
+                            <button onclick="troubleshootStep('software_start')" class="glass rounded-xl p-4 hover:bg-primary-500/20 transition text-left">
+                                <div class="text-2xl mb-2">💻</div>
+                                <h4 class="font-bold text-sm">Software</h4>
+                                <p class="text-xs text-gray-400">Erro, login, licença</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Commands Reference -->
+            <div class="glass rounded-2xl p-6">
+                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    Comandos Úteis
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                    ${[
+                    { cmd: 'ipconfig /all', desc: 'Ver configuração de rede completa' },
+                    { cmd: 'ipconfig /flushdns', desc: 'Limpar cache DNS' },
+                    { cmd: 'ping 8.8.8.8', desc: 'Testar conectividade internet' },
+                    { cmd: 'sfc /scannow', desc: 'Verificar arquivos do sistema' },
+                    { cmd: 'chkdsk C: /f /r', desc: 'Verificar e reparar disco' },
+                    { cmd: 'msconfig', desc: 'Configuração de inicialização' },
+                    { cmd: 'services.msc', desc: 'Gerenciador de serviços' },
+                    { cmd: 'devmgmt.msc', desc: 'Gerenciador de dispositivos' },
+                    { cmd: 'eventvwr.msc', desc: 'Visualizador de eventos' },
+                    { cmd: 'net user /domain', desc: 'Listar usuários do domínio' },
+                    { cmd: 'gpupdate /force', desc: 'Forçar atualização de GPO' },
+                    { cmd: 'shutdown /r /t 0', desc: 'Reiniciar imediatamente' }
+                ].map(c => `
+                    <div class="bg-dark-800/50 rounded-lg p-3 flex items-center justify-between group hover:bg-dark-700/50 transition">
+                        <div>
+                            <code class="text-primary-300 text-sm font-mono">${c.cmd}</code>
+                            <p class="text-xs text-gray-400 mt-1">${c.desc}</p>
+                        </div>
+                        <button onclick="copyToClipboard('${c.cmd}')" class="opacity-0 group-hover:opacity-100 transition p-1.5 rounded-lg hover:bg-white/10" title="Copiar">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        </button>
+                    </div>
+                    `).join('')}
+                </div>
+            </div>
+        </div>
+        `;
+        }
+
+        // ====================== TROUBLESHOOT FLOW ======================
+        const troubleshootData = {
+            hardware_start: {
+                question: "O computador liga?",
+                options: [
+                    { text: "Não, nenhuma luz acende", next: "hw_no_power" },
+                    { text: "Liga mas sem imagem", next: "hw_no_display" },
+                    { text: "Liga mas tela azul (BSOD)", next: "hw_bsod" },
+                    { text: "Liga mas está muito lento", next: "hw_slow" }
+                ]
+            },
+            hw_no_power: {
+                solution: true,
+                title: "🔌 Computador não liga",
+                steps: [
+                    "1. Verificar se está conectado à tomada",
+                    "2. Testar a tomada com outro equipamento",
+                    "3. Verificar se o LED da fonte está aceso (traseira do PC)",
+                    "4. Trocar o cabo de energia",
+                    "5. Testar com outra fonte de alimentação",
+                    "6. Se notebook: remover bateria, segurar power 30s, reconectar",
+                    "→ Se nada resolver: Escalar para N2 (possível defeito de hardware)"
+                ]
+            },
+            hw_no_display: {
+                solution: true,
+                title: "🖥️ Sem imagem na tela",
+                steps: [
+                    "1. Verificar se o monitor está ligado",
+                    "2. Verificar cabo de vídeo (HDMI/DP/VGA) - reconectar",
+                    "3. Testar com outro cabo de vídeo",
+                    "4. Testar com outro monitor",
+                    "5. Verificar se a saída correta está selecionada no monitor",
+                    "6. Remover e reconectar as memórias RAM",
+                    "7. Tentar com apenas um pente de memória",
+                    "→ Se nada resolver: Escalar para N2"
+                ]
+            },
+            hw_bsod: {
+                solution: true,
+                title: "💀 Tela Azul (BSOD)",
+                steps: [
+                    "1. Anotar/fotografar o código de erro",
+                    "2. Reiniciar e verificar se repete",
+                    "3. Entrar em Modo Seguro (F8 ou Shift+Restart)",
+                    "4. Executar 'mdsched.exe' para testar memória",
+                    "5. Executar 'chkdsk /f /r' para verificar disco",
+                    "6. Atualizar ou reverter drivers recentes",
+                    "7. Verificar temperatura com HWMonitor",
+                    "→ Se persistir: Escalar para N2 com logs do Event Viewer"
+                ]
+            },
+            hw_slow: {
+                solution: true,
+                title: "🐌 Lentidão no computador",
+                steps: [
+                    "1. Abrir Gerenciador de Tarefas (Ctrl+Shift+Esc)",
+                    "2. Verificar uso de CPU e RAM (processos consumindo muito)",
+                    "3. Verificar espaço em disco (mínimo 15% livre)",
+                    "4. Executar 'msconfig' e desabilitar startups desnecessários",
+                    "5. Verificar saúde do HD com CrystalDiskInfo",
+                    "6. Executar 'sfc /scannow'",
+                    "7. Verificar atualizações do Windows em andamento",
+                    "8. Executar limpeza de disco",
+                    "→ Se HD com problemas: Substituir disco e reimagear"
+                ]
+            },
+            network_start: {
+                question: "Qual o sintoma de rede?",
+                options: [
+                    { text: "Sem conexão nenhuma", next: "net_no_conn" },
+                    { text: "Internet lenta", next: "net_slow" },
+                    { text: "VPN não conecta", next: "net_vpn" },
+                    { text: "Não acessa apenas um site/sistema", next: "net_specific" }
+                ]
+            },
+            net_no_conn: {
+                solution: true,
+                title: "🔴 Sem conexão de rede",
+                steps: [
+                    "1. Verificar cabo de rede - está conectado?",
+                    "2. Trocar o cabo de rede",
+                    "3. Verificar LED da placa de rede",
+                    "4. Executar 'ipconfig /release' depois 'ipconfig /renew'",
+                    "5. Executar 'ping 127.0.0.1' (teste loopback)",
+                    "6. Desabilitar e habilitar o adaptador de rede",
+                    "7. Verificar driver no Gerenciador de Dispositivos",
+                    "8. Executar 'netsh winsock reset'",
+                    "→ Se wi-fi: Esquecer rede e reconectar"
+                ]
+            },
+            net_slow: {
+                solution: true,
+                title: "🟡 Internet/Rede lenta",
+                steps: [
+                    "1. Fazer teste de velocidade (speedtest.net)",
+                    "2. Verificar se outros usuários estão com o mesmo problema",
+                    "3. Verificar uso de banda no Gerenciador de Tarefas > Rede",
+                    "4. Fechar aplicações que podem estar consumindo banda",
+                    "5. Executar 'ipconfig /flushdns'",
+                    "6. Trocar o cabo de rede",
+                    "→ Se afeta múltiplos usuários: Escalar para equipe de Redes"
+                ]
+            },
+            net_vpn: {
+                solution: true,
+                title: "🔒 VPN não conecta",
+                steps: [
+                    "1. Verificar credenciais de VPN",
+                    "2. Verificar conexão de internet (sem VPN)",
+                    "3. Desconectar e reconectar a internet",
+                    "4. Executar 'ipconfig /flushdns'",
+                    "5. Desabilitar firewall temporariamente para teste",
+                    "6. Reinstalar o cliente VPN",
+                    "7. Verificar se há atualização do cliente",
+                    "→ Se persistir: Verificar com equipe de Segurança"
+                ]
+            },
+            net_specific: {
+                solution: true,
+                title: "🌐 Acesso específico bloqueado",
+                steps: [
+                    "1. Verificar se o site/sistema está fora do ar (perguntar a outros)",
+                    "2. Limpar cache do navegador (Ctrl+Shift+Delete)",
+                    "3. Testar em outro navegador",
+                    "4. Executar 'nslookup [site]' para verificar DNS",
+                    "5. Verificar configuração de proxy",
+                    "6. Verificar se não está em lista de bloqueio",
+                    "→ Se sistema interno: Verificar com equipe responsável"
+                ]
+            },
+            printer_start: {
+                question: "Qual o problema da impressora?",
+                options: [
+                    { text: "Não imprime nada", next: "prt_no_print" },
+                    { text: "Impressão com qualidade ruim", next: "prt_quality" },
+                    { text: "Atolamento de papel", next: "prt_jam" },
+                    { text: "Impressora térmica desalinhada", next: "prt_thermal" }
+                ]
+            },
+            prt_no_print: {
+                solution: true,
+                title: "🖨️ Impressora não imprime",
+                steps: [
+                    "1. Verificar se a impressora está ligada e online",
+                    "2. Verificar se há papel e toner",
+                    "3. Verificar fila de impressão (cancelar trabalhos presos)",
+                    "4. Reiniciar o serviço Print Spooler: 'net stop spooler' / 'net start spooler'",
+                    "5. Limpar pasta C:\\Windows\\System32\\spool\\PRINTERS",
+                    "6. Verificar se a impressora está definida como padrão",
+                    "7. Imprimir página de teste pelas propriedades",
+                    "8. Reinstalar o driver da impressora",
+                    "→ Se rede: Verificar IP da impressora e conectividade"
+                ]
+            },
+            prt_quality: {
+                solution: true,
+                title: "📄 Qualidade de impressão ruim",
+                steps: [
+                    "1. Verificar nível do toner",
+                    "2. Agitar o toner gentilmente (pode estar com pó acumulado de um lado)",
+                    "3. Imprimir página de limpeza (nas configurações da impressora)",
+                    "4. Verificar se o papel é adequado",
+                    "5. Executar alinhamento de cabeçote",
+                    "6. Limpar o rolo de transferência",
+                    "7. Se listras: Verificar cilindro/drum",
+                    "→ Se persistir: Substituir toner ou chamar manutenção"
+                ]
+            },
+            prt_jam: {
+                solution: true,
+                title: "📋 Atolamento de papel",
+                steps: [
+                    "1. Desligar a impressora",
+                    "2. Abrir todas as tampas de acesso",
+                    "3. Remover o papel atolado com CUIDADO (puxar na direção do fluxo)",
+                    "4. Verificar se não ficaram pedaços de papel dentro",
+                    "5. Verificar se o papel na bandeja está correto e alinhado",
+                    "6. Não ultrapassar a linha de capacidade máxima",
+                    "7. Abanar o papel antes de colocar (separar folhas)",
+                    "8. Ligar novamente e imprimir teste"
+                ]
+            },
+            prt_thermal: {
+                solution: true,
+                title: "🏷️ Impressora Térmica - Alinhamento",
+                steps: [
+                    "1. Verificar se o rolo de etiquetas está posicionado corretamente",
+                    "2. Ajustar as guias de mídia para encostar nas bordas da etiqueta",
+                    "3. Verificar tipo de sensor (gap/black mark) nas configurações",
+                    "4. Executar calibração automática (botão FEED longo ou via driver)",
+                    "5. Ajustar configuração de tamanho de etiqueta no driver",
+                    "6. Verificar temperatura de impressão (darkness)",
+                    "7. Para Zebra: Imprimir relatório de configuração (pressionar e soltar CANCEL)",
+                    "→ Consultar artigo: Configuração de Impressoras Térmicas"
+                ]
+            },
+            software_start: {
+                question: "Qual o problema de software?",
+                options: [
+                    { text: "Não consigo fazer login", next: "sw_login" },
+                    { text: "Programa não abre/trava", next: "sw_crash" },
+                    { text: "Preciso instalar um programa", next: "sw_install" },
+                    { text: "Windows com problema", next: "sw_windows" }
+                ]
+            },
+            sw_login: {
+                solution: true,
+                title: "🔐 Problema de Login",
+                steps: [
+                    "1. Verificar se Caps Lock está ativado",
+                    "2. Verificar se o domínio correto está selecionado",
+                    "3. Tentar fazer login em outra máquina (descartar problema local)",
+                    "4. Verificar se a conta está bloqueada no AD",
+                    "5. Se bloqueada: Desbloquear no Active Directory",
+                    "6. Se senha expirada: Resetar senha no AD",
+                    "7. Verificar se há perfil corrompido (criar novo perfil se necessário)",
+                    "→ Sempre validar identidade antes de resetar senha!"
+                ]
+            },
+            sw_crash: {
+                solution: true,
+                title: "💥 Programa trava/não abre",
+                steps: [
+                    "1. Fechar todos os processos do programa no Gerenciador de Tarefas",
+                    "2. Reiniciar o computador",
+                    "3. Executar o programa como Administrador",
+                    "4. Verificar se há atualizações do programa",
+                    "5. Para Office: Executar Reparo Rápido (Painel de Controle > Programas)",
+                    "6. Verificar Event Viewer para erros específicos",
+                    "7. Desinstalar e reinstalar o programa",
+                    "→ Se programa corporativo: Verificar com equipe de aplicações"
+                ]
+            },
+            sw_install: {
+                solution: true,
+                title: "📦 Instalação de Software",
+                steps: [
+                    "1. Verificar se o software está na lista de softwares homologados",
+                    "2. Verificar se há licença disponível",
+                    "3. Se precisa de aprovação: Abrir chamado de Requisição",
+                    "4. Baixar o instalador da fonte oficial/repositório corporativo",
+                    "5. Executar instalador como Administrador",
+                    "6. Seguir wizard de instalação com configurações padrão",
+                    "7. Testar o funcionamento após instalação",
+                    "8. Documentar no chamado e no inventário",
+                    "→ NUNCA instale software pirata ou não homologado!"
+                ]
+            },
+            sw_windows: {
+                solution: true,
+                title: "🪟 Problema no Windows",
+                steps: [
+                    "1. Executar 'sfc /scannow' (Prompt como Admin)",
+                    "2. Executar 'DISM /Online /Cleanup-Image /RestoreHealth'",
+                    "3. Verificar Windows Update (pode haver atualização pendente)",
+                    "4. Verificar espaço em disco",
+                    "5. Tentar restauração do sistema para ponto anterior",
+                    "6. Verificar Event Viewer para identificar erros",
+                    "7. Se muito comprometido: Avaliar reimagem do sistema",
+                    "→ Se reimagem necessária: Backup dos dados do usuário primeiro!"
+                ]
+            }
+        };
+
+        function troubleshootStep(stepId) {
+            const step = troubleshootData[stepId];
+            const container = document.getElementById('troubleshootFlow');
+
+            if (step.solution) {
+                container.innerHTML = `
+            <div class="fade-in">
+                <div class="glass rounded-xl p-6 border-l-4 border-green-400">
+                    <h3 class="text-lg font-bold mb-4 text-green-400">${step.title}</h3>
+                    <div class="space-y-2">
+                        ${step.steps.map(s => `
+                        <div class="flex items-start gap-2 text-sm ${s.startsWith('→') ? 'text-yellow-400 font-medium mt-3' : 'text-gray-300'}">
+                            ${s.startsWith('→') ? '⚠️' : '<span class="text-primary-400 mt-0.5">•</span>'}
+                            <span>${s}</span>
+                        </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <button onclick="renderPage('troubleshoot')" class="mt-6 btn-primary px-6 py-3 rounded-xl font-medium flex items-center gap-2 mx-auto">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                    Recomeçar Diagnóstico
+                </button>
+            </div>
+            `;
+            } else {
+                container.innerHTML = `
+            <div class="fade-in text-center">
+                <h3 class="text-lg font-bold mb-6 text-primary-300">${step.question}</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto">
+                    ${step.options.map(opt => `
+                    <button onclick="troubleshootStep('${opt.next}')" class="glass rounded-xl p-4 hover:bg-primary-500/20 transition text-left">
+                        <p class="text-sm font-medium">${opt.text}</p>
+                    </button>
+                    `).join('')}
+                </div>
+                <button onclick="renderPage('troubleshoot')" class="mt-6 text-sm text-gray-400 hover:text-white transition flex items-center gap-1 mx-auto">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                    Voltar ao início
+                </button>
+            </div>
+            `;
+            }
+        }
+
+        // ====================== ARTICLE VIEW ======================
+        function viewArticle(id) {
+            const article = state.articles.find(a => a.id === id);
+            if (!article) return;
+
+            // Mark as read
+            article.isRead = true;
+            article.views = (article.views || 0) + 1;
+            state.readArticles.add(id);
+            saveData();
+
+            const content = renderMarkdown(article.content);
+
+            const modalHtml = `
+        <div class="p-6 lg:p-8">
+            <div class="flex items-start justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl ${getCategoryColor(article.category)} flex items-center justify-center text-2xl">
+                        ${getCategoryEmoji(article.category)}
+                    </div>
+                    <div>
+                        <span class="text-xs ${getDifficultyColor(article.difficulty)} font-medium">${article.difficulty.toUpperCase()}</span>
+                        <span class="text-xs text-gray-500 ml-2">${getCategoryName(article.category)}</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleFavorite(${article.id}); viewArticle(${article.id})" class="p-2 rounded-lg hover:bg-white/10 transition text-xl" title="Favoritar">
+                        ${article.isFavorite ? '⭐' : '☆'}
+                    </button>
+                    <button onclick="openModal('editArticle', ${article.id})" class="p-2 rounded-lg hover:bg-white/10 transition" title="Editar">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    </button>
+                    <button onclick="deleteArticle(${article.id})" class="p-2 rounded-lg hover:bg-red-500/20 transition text-red-400" title="Excluir">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    </button>
+                    <button onclick="closeModal()" class="p-2 rounded-lg hover:bg-white/10 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <h1 class="text-2xl lg:text-3xl font-bold mb-4">${article.title}</h1>
+
+            <div class="flex flex-wrap items-center gap-3 mb-6 text-sm text-gray-400">
+                <span class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    ${article.readTime} min de leitura
+                </span>
+                <span class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    ${article.views} visualizações
+                </span>
+                <span>Atualizado: ${article.updatedAt}</span>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-6">
+                ${article.tags.map(t => `<span class="tag text-xs bg-primary-500/20 text-primary-300 px-3 py-1 rounded-full">${t}</span>`).join('')}
+            </div>
+
+            <div class="border-t border-white/10 pt-6 markdown-content text-gray-300 leading-relaxed">
+                ${content}
+            </div>
+        </div>
+        `;
+
+            document.getElementById('modalContent').innerHTML = modalHtml;
+            document.getElementById('modalOverlay').classList.remove('hidden');
+        }
+
+        // ====================== MODALS ======================
+        function openModal(type, id) {
+            let html = '';
+
+            switch (type) {
+                case 'addArticle':
+                case 'editArticle':
+                    const article = id ? state.articles.find(a => a.id === id) : null;
+                    html = `
+                <div class="p-6 lg:p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold">${article ? 'Editar Artigo' : 'Novo Artigo'}</h2>
+                        <button onclick="closeModal()" class="p-2 rounded-lg hover:bg-white/10">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+
+                    <form onsubmit="saveArticle(event, ${id || 'null'})">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Título *</label>
+                                <input type="text" id="articleTitle" required value="${article ? article.title : ''}" class="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm focus:outline-none focus:border-primary-500" placeholder="Ex: Como resolver erro de impressão">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Categoria *</label>
+                                    <select id="articleCategory" required class="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm focus:outline-none focus:border-primary-500">
+                                        <option value="itsm" ${article?.category === 'itsm' ? 'selected' : ''}>ITSM</option>
+                                        <option value="printers" ${article?.category === 'printers' ? 'selected' : ''}>Impressoras</option>
+                                        <option value="hardware" ${article?.category === 'hardware' ? 'selected' : ''}>Hardware</option>
+                                        <option value="software" ${article?.category === 'software' ? 'selected' : ''}>Software</option>
+                                        <option value="troubleshoot" ${article?.category === 'troubleshoot' ? 'selected' : ''}>Troubleshooting</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Dificuldade</label>
+                                    <select id="articleDifficulty" class="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm focus:outline-none focus:border-primary-500">
+                                        <option value="básico" ${article?.difficulty === 'básico' ? 'selected' : ''}>Básico</option>
+                                        <option value="intermediário" ${article?.difficulty === 'intermediário' ? 'selected' : ''}>Intermediário</option>
+                                        <option value="avançado" ${article?.difficulty === 'avançado' ? 'selected' : ''}>Avançado</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Tags (separadas por vírgula)</label>
+                                <input type="text" id="articleTags" value="${article ? article.tags.join(', ') : ''}" class="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm focus:outline-none focus:border-primary-500" placeholder="Ex: impressora, toner, manutenção">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Tempo de Leitura (minutos)</label>
+                                <input type="number" id="articleReadTime" min="1" max="60" value="${article ? article.readTime : 5}" class="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm focus:outline-none focus:border-primary-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Conteúdo * (suporta Markdown)</label>
+                                <textarea id="articleContent" required rows="12" class="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm focus:outline-none focus:border-primary-500 font-mono" placeholder="# Título&#10;&#10;## Subtítulo&#10;&#10;- Item 1&#10;- Item 2&#10;&#10;**Negrito** e *itálico*&#10;&#10;\`código\`">${article ? article.content : ''}</textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end gap-3 mt-6">
+                            <button type="button" onclick="closeModal()" class="px-6 py-2.5 rounded-xl border border-white/10 hover:bg-white/5 transition text-sm">Cancelar</button>
+                            <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-sm font-medium">${article ? 'Salvar Alterações' : 'Criar Artigo'}</button>
+                        </div>
+                    </form>
+                </div>
+                `;
+                    break;
+
+                case 'addChecklist':
+                    html = `
+                <div class="p-6 lg:p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold">Nova Checklist</h2>
+                        <button onclick="closeModal()" class="p-2 rounded-lg hover:bg-white/10">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+
+                    <form onsubmit="saveChecklist(event)">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Título *</label>
+                                <input type="text" id="checklistTitle" required class="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm focus:outline-none focus:border-primary-500" placeholder="Ex: Checklist de Manutenção Mensal">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Itens (um por linha) *</label>
+                                <textarea id="checklistItems" required rows="8" class="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm focus:outline-none focus:border-primary-500" placeholder="Verificar impressoras&#10;Atualizar sistemas&#10;Verificar backups"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end gap-3 mt-6">
+                            <button type="button" onclick="closeModal()" class="px-6 py-2.5 rounded-xl border border-white/10 hover:bg-white/5 transition text-sm">Cancelar</button>
+                            <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-sm font-medium">Criar Checklist</button>
+                        </div>
+                    </form>
+                </div>
+                `;
+                    break;
+
+                case 'quickRef':
+                    html = `
+                <div class="p-6 lg:p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold">📌 Referência Rápida</h2>
+                        <button onclick="closeModal()" class="p-2 rounded-lg hover:bg-white/10">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="glass rounded-xl p-4">
+                            <h3 class="font-bold text-sm text-primary-300 mb-2">🔐 Desbloqueio de Conta AD</h3>
+                            <code class="text-xs text-green-400">Unlock-ADAccount -Identity "nome.usuario"</code>
+                        </div>
+                        <div class="glass rounded-xl p-4">
+                            <h3 class="font-bold text-sm text-primary-300 mb-2">🖨️ Reiniciar Spooler</h3>
+                            <code class="text-xs text-green-400">net stop spooler && net start spooler</code>
+                        </div>
+                        <div class="glass rounded-xl p-4">
+                            <h3 class="font-bold text-sm text-primary-300 mb-2">🌐 Renovar IP</h3>
+                            <code class="text-xs text-green-400">ipconfig /release && ipconfig /renew</code>
+                        </div>
+                        <div class="glass rounded-xl p-4">
+                            <h3 class="font-bold text-sm text-primary-300 mb-2">🔧 Verificar Sistema</h3>
+                            <code class="text-xs text-green-400">sfc /scannow</code>
+                        </div>
+                        <div class="glass rounded-xl p-4">
+                            <h3 class="font-bold text-sm text-primary-300 mb-2">💾 Verificar Disco</h3>
+                            <code class="text-xs text-green-400">chkdsk C: /f /r</code>
+                        </div>
+                        <div class="glass rounded-xl p-4">
+                            <h3 class="font-bold text-sm text-primary-300 mb-2">📡 Limpar DNS</h3>
+                            <code class="text-xs text-green-400">ipconfig /flushdns</code>
+                        </div>
+                        <div class="glass rounded-xl p-4">
+                            <h3 class="font-bold text-sm text-primary-300 mb-2">🔄 Atualizar GPO</h3>
+                            <code class="text-xs text-green-400">gpupdate /force</code>
+                        </div>
+                        <div class="glass rounded-xl p-4">
+                            <h3 class="font-bold text-sm text-primary-300 mb-2">📂 Caminho OST Outlook</h3>
+                            <code class="text-xs text-green-400">%localappdata%\\Microsoft\\Outlook</code>
+                        </div>
+                    </div>
+                </div>
+                `;
+                    break;
+            }
+
+            document.getElementById('modalContent').innerHTML = html;
+            document.getElementById('modalOverlay').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.add('hidden');
+        }
+
+        // Close modal on overlay click
+        document.getElementById('modalOverlay').addEventListener('click', function (e) {
+            if (e.target === this) closeModal();
+        });
+
+        // ====================== CRUD OPERATIONS ======================
+        function saveArticle(event, editId) {
+            event.preventDefault();
+
+            const title = document.getElementById('articleTitle').value.trim();
+            const category = document.getElementById('articleCategory').value;
+            const difficulty = document.getElementById('articleDifficulty').value;
+            const tags = document.getElementById('articleTags').value.split(',').map(t => t.trim()).filter(t => t);
+            const readTime = parseInt(document.getElementById('articleReadTime').value) || 5;
+            const content = document.getElementById('articleContent').value.trim();
+
+            const today = new Date().toISOString().split('T')[0];
+
+            if (editId) {
+                const article = state.articles.find(a => a.id === editId);
+                if (article) {
+                    article.title = title;
+                    article.category = category;
+                    article.difficulty = difficulty;
+                    article.tags = tags;
+                    article.readTime = readTime;
+                    article.content = content;
+                    article.updatedAt = today;
+                    showNotification('Artigo atualizado com sucesso!', 'success');
+                }
+            } else {
+                const newId = state.articles.length > 0 ? Math.max(...state.articles.map(a => a.id)) + 1 : 1;
+                state.articles.push({
+                    id: newId,
+                    title, category, tags, content, difficulty, readTime,
+                    isRead: false, isFavorite: false,
+                    createdAt: today, updatedAt: today, views: 0
+                });
+                showNotification('Artigo criado com sucesso!', 'success');
+            }
+
+            saveData();
+            closeModal();
+            renderPage(state.currentPage);
+        }
+
+        function deleteArticle(id) {
+            if (confirm('Tem certeza que deseja excluir este artigo?')) {
+                state.articles = state.articles.filter(a => a.id !== id);
+                state.readArticles.delete(id);
+                state.favoriteArticles.delete(id);
+                saveData();
+                closeModal();
+                renderPage(state.currentPage);
+                showNotification('Artigo excluído', 'info');
+            }
+        }
+
+        function toggleFavorite(id) {
+            const article = state.articles.find(a => a.id === id);
+            if (article) {
+                article.isFavorite = !article.isFavorite;
+                if (article.isFavorite) {
+                    state.favoriteArticles.add(id);
+                } else {
+                    state.favoriteArticles.delete(id);
+                }
+                saveData();
+                renderPage(state.currentPage);
+            }
+        }
+
+        function saveChecklist(event) {
+            event.preventDefault();
+            const title = document.getElementById('checklistTitle').value.trim();
+            const itemsText = document.getElementById('checklistItems').value.trim();
+            const items = itemsText.split('\n').filter(i => i.trim()).map(i => ({ text: i.trim(), done: false }));
+
+            const newId = state.checklists.length > 0 ? Math.max(...state.checklists.map(c => c.id)) + 1 : 1;
+            state.checklists.push({ id: newId, title, items });
+
+            saveData();
+            closeModal();
+            renderPage('checklists');
+            showNotification('Checklist criada com sucesso!', 'success');
+        }
+
+        function toggleChecklistItem(checklistId, itemIdx) {
+            const cl = state.checklists.find(c => c.id === checklistId);
+            if (cl) {
+                cl.items[itemIdx].done = !cl.items[itemIdx].done;
+                saveData();
+                // Don't re-render entire page, just update progress
+                renderPage('checklists');
+            }
+        }
+
+        function resetChecklist(checklistId) {
+            const cl = state.checklists.find(c => c.id === checklistId);
+            if (cl) {
+                cl.items.forEach(i => i.done = false);
+                saveData();
+                renderPage('checklists');
+                showNotification('Checklist resetada', 'info');
+            }
+        }
+
+        function deleteChecklist(id) {
+            if (confirm('Excluir esta checklist?')) {
+                state.checklists = state.checklists.filter(c => c.id !== id);
+                saveData();
+                renderPage('checklists');
+                showNotification('Checklist excluída', 'info');
+            }
+        }
+
+        // ====================== SEARCH ======================
+        function handleSearch(query) {
+            state.searchQuery = query;
+            const resultsContainer = document.getElementById('searchResults');
+
+            if (!query || query.length < 2) {
+                resultsContainer.classList.add('hidden');
+                return;
+            }
+
+            const q = query.toLowerCase();
+            const results = state.articles.filter(a =>
+                a.title.toLowerCase().includes(q) ||
+                a.content.toLowerCase().includes(q) ||
+                a.tags.some(t => t.toLowerCase().includes(q))
+            ).slice(0, 8);
+
+            if (results.length === 0) {
+                resultsContainer.innerHTML = `
+            <div class="p-6 text-center text-gray-400">
+                <div class="text-3xl mb-2">🔍</div>
+                <p>Nenhum resultado encontrado para "${query}"</p>
+            </div>
+            `;
+            } else {
+                resultsContainer.innerHTML = `
+            <div class="p-2">
+                <div class="px-4 py-2 text-xs text-gray-400 font-medium">${results.length} resultado(s)</div>
+                ${results.map(a => `
+                <button onclick="viewArticle(${a.id}); document.getElementById('searchResults').classList.add('hidden'); document.getElementById('globalSearch').value='';" class="w-full flex items-center gap-3 px-4 py-3 hover:bg-white/10 rounded-xl transition text-left">
+                    <div class="w-8 h-8 rounded-lg ${getCategoryColor(a.category)} flex items-center justify-center text-sm flex-shrink-0">
+                        ${getCategoryEmoji(a.category)}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-semibold text-sm truncate">${highlightText(a.title, query)}</h4>
+                        <p class="text-xs text-gray-400 truncate">${getCategoryName(a.category)} • ${a.readTime} min</p>
+                    </div>
+                </button>
+                `).join('')}
+            </div>
+            `;
+            }
+
+            resultsContainer.classList.remove('hidden');
+        }
+
+        function highlightText(text, query) {
+            const regex = new RegExp(`(${query})`, 'gi');
+            return text.replace(regex, '<span class="search-highlight">$1</span>');
+        }
+
+        function openSearch() {
+            // For mobile, scroll to top or show search
+            navigateTo('articles');
+        }
+
+        // Click outside to close search
+        document.addEventListener('click', (e) => {
+            const searchResults = document.getElementById('searchResults');
+            const searchInput = document.getElementById('globalSearch');
+            if (searchResults && searchInput && !searchResults.contains(e.target) && e.target !== searchInput) {
+                searchResults.classList.add('hidden');
+            }
+        });
+
+        // ====================== EXPORT/IMPORT ======================
+        function exportData() {
+            const data = {
+                articles: state.articles,
+                checklists: state.checklists,
+                readArticles: Array.from(state.readArticles),
+                favoriteArticles: Array.from(state.favoriteArticles),
+                exportDate: new Date().toISOString()
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `techsupport_kb_backup_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showNotification('Dados exportados com sucesso!', 'success');
+        }
+
+        function importData() {
+            document.getElementById('importFile').click();
+        }
+
+        function handleImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.articles) {
+                        state.articles = data.articles;
+                        state.checklists = data.checklists || state.checklists;
+                        state.readArticles = new Set(data.readArticles || []);
+                        state.favoriteArticles = new Set(data.favoriteArticles || []);
+                        state.articles.forEach(a => {
+                            a.isRead = state.readArticles.has(a.id);
+                            a.isFavorite = state.favoriteArticles.has(a.id);
+                        });
+                        saveData();
+                        renderPage(state.currentPage);
+                        showNotification('Dados importados com sucesso!', 'success');
+                    } else {
+                        showNotification('Formato de arquivo inválido', 'error');
+                    }
+                } catch (err) {
+                    showNotification('Erro ao ler o arquivo', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // ====================== UTILITIES ======================
+        function renderMarkdown(text) {
+            let html = text
+                // Headers
+                .replace(/^### (.+)/gm, '<h3 class="text-lg font-semibold text-primary-200 mt-4 mb-2">$1</h3>')
+                .replace(/^## (.+)/gm, '<h2>$1</h2>')
+                .replace(/^# (.+)/gm, '<h1>$1</h1>')
+                // Bold & Italic
+                .replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>')
+                .replace(/\*\*(.+?)\*\*/g, '<strong class="text-white">$1</strong>')
+                .replace(/\*(.+?)\*/g, '<em>$1</em>')
+                // Code blocks
+                .replace(/```(\w*)\n([\s\S]*?)```/g, '<pre class="bg-dark-800 rounded-lg p-4 my-3 overflow-x-auto"><code class="text-green-400 text-sm font-mono">$2</code></pre>')
+                // Inline code
+                .replace(/`([^`]+)`/g, '<code>$1</code>')
+                // Blockquotes
+                .replace(/^> (.+)/gm, '<blockquote class="border-l-3 border-primary-500 pl-4 my-3 text-gray-400 italic">$1</blockquote>')
+                // Tables
+                .replace(/\|(.+)\|/g, function (match) {
+                    const cells = match.split('|').filter(c => c.trim());
+                    if (cells.every(c => c.trim().match(/^[-:]+$/))) return '';
+                    const isHeader = match.includes('---');
+                    const tag = 'td';
+                    const cellsHtml = cells.map(c => `<${tag} class="border border-white/10 px-3 py-2 text-sm">${c.trim()}</${tag}>`).join('');
+                    return `<tr>${cellsHtml}</tr>`;
+                })
+                // Unordered lists
+                .replace(/^- (.+)/gm, '<li>$1</li>')
+                // Ordered lists
+                .replace(/^\d+\. (.+)/gm, '<li>$1</li>')
+                // Horizontal rule
+                .replace(/^---$/gm, '<hr class="border-white/10 my-4">')
+                // Line breaks
+                .replace(/\n\n/g, '</p><p>')
+                .replace(/\n/g, '<br>');
+
+            // Wrap consecutive <li> in <ul>
+            html = html.replace(/((<li>.*?<\/li>\s*)+)/g, '<ul class="list-disc pl-6 my-2 space-y-1">$1</ul>');
+
+            // Wrap tables
+            html = html.replace(/((<tr>.*?<\/tr>\s*)+)/g, '<div class="overflow-x-auto my-3"><table class="w-full border-collapse border border-white/10 rounded-lg">$1</table></div>');
+
+            return `<p>${html}</p>`;
+        }
+
+        function getCategoryColor(cat) {
+            const colors = {
+                itsm: 'bg-blue-500/20',
+                printers: 'bg-green-500/20',
+                hardware: 'bg-orange-500/20',
+                software: 'bg-purple-500/20',
+                troubleshoot: 'bg-red-500/20'
+            };
+            return colors[cat] || 'bg-gray-500/20';
+        }
+
+        function getCategoryEmoji(cat) {
+            const emojis = { itsm: '📋', printers: '🖨️', hardware: '🔧', software: '💻', troubleshoot: '⚡' };
+            return emojis[cat] || '📄';
+        }
+
+        function getCategoryName(cat) {
+            const names = { itsm: 'ITSM', printers: 'Impressoras', hardware: 'Hardware', software: 'Software', troubleshoot: 'Troubleshooting' };
+            return names[cat] || cat;
+        }
+
+        function getDifficultyColor(diff) {
+            const colors = { 'básico': 'text-green-400', 'intermediário': 'text-yellow-400', 'avançado': 'text-red-400' };
+            return colors[diff] || 'text-gray-400';
+        }
+
+        function updateArticleCount() {
+            const el = document.getElementById('articleCount');
+            if (el) el.textContent = state.articles.length;
+        }
+
+        function updateReadProgress() {
+            const total = state.articles.length;
+            const read = state.readArticles.size;
+            const pct = total > 0 ? Math.round((read / total) * 100) : 0;
+
+            const progressText = document.getElementById('readProgress');
+            const progressBar = document.getElementById('readProgressBar');
+            if (progressText) progressText.textContent = pct + '%';
+            if (progressBar) progressBar.style.width = pct + '%';
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification('Copiado: ' + text, 'success');
+            }).catch(() => {
+                // Fallback
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showNotification('Copiado: ' + text, 'success');
+            });
+        }
+
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notificationContainer');
+            const colors = {
+                success: 'border-green-500 bg-green-500/20',
+                error: 'border-red-500 bg-red-500/20',
+                info: 'border-primary-500 bg-primary-500/20'
+            };
+            const icons = {
+                success: '✅',
+                error: '❌',
+                info: 'ℹ️'
+            };
+
+            const notif = document.createElement('div');
+            notif.className = `notification glass rounded-xl p-4 border-l-4 ${colors[type]} flex items-center gap-3 min-w-[300px]`;
+            notif.innerHTML = `<span class="text-lg">${icons[type]}</span><p class="text-sm">${message}</p>`;
+            container.appendChild(notif);
+
+            setTimeout(() => {
+                if (notif.parentNode) notif.parentNode.removeChild(notif);
+            }, 3000);
+        }
+
+        // ====================== INIT ======================
+        init();
+    </script>
+</body>
+
+</html>
